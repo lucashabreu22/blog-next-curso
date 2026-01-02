@@ -1,9 +1,15 @@
-export default function HomePage() {
+import { PostFeatured } from "@/components/PostFeatured";
+import { PostsList } from "@/components/PostList";
+import { SpinLoader } from "@/components/SpinLoader";
+import { Suspense } from "react";
+
+export default async function HomePage() {
   return (
-    <div>
-      <h1 className="text-6xl text-amber-300 hover:text-amber-900">
-        Welcome to My Next.js App!
-      </h1>
-    </div>
+    <>
+      <PostFeatured />
+      <Suspense fallback={<SpinLoader />}>
+        <PostsList />
+      </Suspense>
+    </>
   );
 }

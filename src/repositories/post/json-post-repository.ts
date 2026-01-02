@@ -4,29 +4,23 @@ import { resolve } from "path";
 import { readFile } from "fs/promises";
 
 const ROOT_DIR = process.cwd();
-const JSON_POST_FILE_PATH = resolve(
-  ROOT_DIR,
-  "src",
-  "db",
-  "seed",
-  "posts.json"
-);
+const JSON_POST_FILE_PATH = resolve(ROOT_DIR, "src", "db", "seed", "post.json");
 
 export class JsonPostRepository implements PostRepository {
   private async readFromDisk(): Promise<PostModel[]> {
     const jsonContent = await readFile(JSON_POST_FILE_PATH, "utf-8");
     const parsedJson = JSON.parse(jsonContent);
     const { posts } = parsedJson;
-    return parsedJson;
-  }
-
-  async findAll(): Promise<PostModel[]> {
-    const posts = await this.readFromDisk();
     return posts;
   }
 
+  async findAllPublic(): Promise<PostModel[]> {
+    const posts = await this.readFromDisk();
+    return posts.filter((post) => post.published);
+  }
+
   async findById(id: string): Promise<PostModel> {
-    const posts = await this.findAll();
+    const posts = await this.findAllPublic();
     const post = posts.find((post) => post.id === id);
 
     if (!post) throw new Error("Post não encontrado");
