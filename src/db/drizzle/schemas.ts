@@ -7,6 +7,7 @@ export const postsTable = sqliteTable("posts", {
   slug: text("slug").notNull().unique(),
   content: text("content").notNull(),
   excerpt: text("excerpt").notNull(),
+  author: text("author").notNull(),
   coverImageUrl: text("cover_image_url").notNull(),
   published: integer("published", { mode: "boolean" }).notNull(),
   createdAt: text("created_at").notNull(),

@@ -8,6 +8,13 @@
       "when": 1769207861402,
       "tag": "0000_public_starfox",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1769294317104,
+      "tag": "0001_square_exodus",
+      "breakpoints": true
     }
   ]
 }
